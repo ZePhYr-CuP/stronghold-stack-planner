@@ -1,0 +1,17 @@
+:root { color-scheme:dark; --base:#101614; --ink:#f0f5ed; --dim:#bbc9bf; --accent:#d2ee92; --line:#53695c }
+* { box-sizing:border-box }
+body { margin:0; padding:clamp(1rem,5vw,3rem); background:var(--base); color:var(--ink); font:1rem/1.6 system-ui,sans-serif }
+header,main { max-width:44rem; margin-inline:auto }
+header { padding-bottom:1rem; border-bottom:1px solid var(--line) }
+a { color:var(--accent) }
+h1 { margin:0; font-size:clamp(1.8rem,6vw,3rem); line-height:1.15 }
+h2 { margin:0 0 .25rem; font-size:1.25rem }
+.eyebrow { color:var(--accent); font-weight:700; letter-spacing:.12em; margin:1.5rem 0 .3rem }
+.intro, #status { color:var(--dim) }
+section { padding:clamp(1rem,5vw,1.5rem); border:1px solid var(--line); border-radius:.75rem; background:#1b2420 }
+code { color:var(--accent); overflow-wrap:anywhere }
+button { font:inherit; padding:.5rem .85rem; border-radius:.35rem; border:1px solid var(--line); background:var(--accent); color:#182017; font-weight:700; cursor:pointer }
+button:disabled { opacity:.6; cursor:not-allowed }
+button:focus-visible,a:focus-visible { outline:2px solid #f4cd8b; outline-offset:3px }
+ul { padding-inline-start:1.4rem; margin-bottom:0 }
+li + li { margin-top:.6rem }

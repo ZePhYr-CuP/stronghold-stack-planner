@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静态资料读取演示 · 卫戍协议</title>
+  <link rel="stylesheet" href="lab.css">
+  <script src="xhr-lab.js" defer></script>
+</head>
+<body>
+  <header><a href="../index.html">返回战术实验室</a></header>
+  <main>
+    <p class="eyebrow">原生 JavaScript 实验</p>
+    <h1>静态资料读取演示</h1>
+    <p class="intro">点击按钮，通过 XMLHttpRequest 读取同源地图资料。这里的请求不参与布阵或叠层计算。</p>
+    <section aria-labelledby="load-heading">
+      <h2 id="load-heading">围墙折线资料卡</h2>
+      <p><code>GET ./field-notes.json</code></p>
+      <button id="load" type="button" disabled>加载资料</button>
+      <p id="status" role="status">此页需在 HTTP／HTTPS 静态站点上运行；主项目的离线单页不受影响。</p>
+      <div id="materials" aria-busy="false" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

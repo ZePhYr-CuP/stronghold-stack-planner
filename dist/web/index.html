@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="卫戍协议·规程 #02 围墙折线八人摆位与理论叠层验算">
+<title>卫戍协议 · 战术实验室</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<main>
+<header><div><div class="kicker">卫戍协议 / 序列Ⅰ / 2026.12.02</div><h1>战术实验室</h1><p>单地图部署与本回合理论叠层</p></div><div class="status"><strong id="counter">0 / 8</strong><span>已部署</span></div></header>
+<div class="workbench">
+<section class="panel roster" aria-labelledby="choose-title"><div class="section-title"><h2 id="choose-title">选择干员</h2><span id="roster-count"></span></div>
+<label class="sr" for="query">搜索干员</label><input id="query" type="search" placeholder="搜索名称、职业、分支、盟约">
+<label class="sr" for="filter">按盟约筛选</label><select id="filter"><option value="">全部盟约</option></select>
+<div class="roster-fields">
+<label for="job-filter">职业</label><select id="job-filter"><option value="">全部职业</option></select>
+<label for="source-filter">来源</label><select id="source-filter"><option value="">所有来源</option><option value="preset">预设与特殊</option><option value="backup">原型替补</option><option value="diy">Ⅴ／Ⅵ阶自选</option></select>
+<label for="tier-filter">等阶</label><select id="tier-filter"><option value="">全部等阶</option></select>
+<label for="sort">排序</label><select id="sort"><option value="">默认名单</option><option value="name">按名称</option><option value="job">按职业</option></select>
+</div>
+<ul id="roster" aria-label="可选干员" tabindex="0"></ul><p id="no-matches" class="dim" hidden>没有符合条件的干员。</p></section>
+<section class="panel map" aria-labelledby="map-title"><div class="section-title"><h2 id="map-title">围墙折线</h2><span class="tag">#02 · 场地 1</span></div>
+<p class="dim">点选或拖动头像到网格。换位时先选中一名已部署干员，再点目标格。</p>
+<div class="map-scroll"><div class="coords"><div></div><div id="letters"></div><div id="rows"></div><div id="grid" role="group" aria-label="部署网格，4 行 9 列"></div></div></div>
+<div class="legend"><span class="road">地面</span><span class="wall">围墙／高台用法</span><span class="blocked">禁入或不可部署</span><span class="spawn">入口</span><span class="goal">保护点</span></div>
+<p id="hint" class="hint" aria-live="polite">先选一名干员，再点可部署格。</p>
+<details class="reference"><summary>查看该场地的游戏原图</summary><img id="field-photo" alt="围墙折线场地 1，含左侧蓝色保护点、双入口和中央围墙"><p class="dim">交互底图与网格逐格使用客户端地形；斜视原图单独对照，未做透视像素套合。</p></details>
+</section>
+<aside class="panel detail" aria-labelledby="detail-title"><div class="section-title"><h2 id="detail-title">干员详情</h2></div><div id="detail"></div></aside>
+</div>
+<section class="panel plan-preview" aria-labelledby="plan-title">
+<div class="plan-label"><h2 id="plan-title">方案摘要</h2>
+<label for="plan-name">方案名称（可选）</label><input id="plan-name" type="text" placeholder="例如：围墙折线 01" aria-describedby="name-feedback" autocomplete="off">
+<ul id="name-feedback" aria-live="polite"></ul></div>
+<div id="plan-summary" class="dim"></div>
+</section>
+<div class="actions"><p class="dim">只算可核验的新增层数；复杂特质在逐人依据里标明，不读取历史累计层数。</p><div><button id="clear">清空部署</button><button id="save">保存方案</button><button id="calc" class="primary">计算本回合结束理论叠层数</button></div></div>
+<section class="panel share-panel" aria-labelledby="share-title">
+<h2 id="share-title">战术方案共享</h2>
+<p class="dim">导出只包含部署数据；导入先预览，应用后需手动保存到此浏览器。</p>
+<div class="buttons"><button id="export-plan" type="button">导出战术方案</button><button id="choose-plan" type="button">导入战术方案</button><a id="shared-library" class="link-button" href="http://127.0.0.1:3000/library/#/materials">打开本地共享中心</a></div>
+<input id="import-file" type="file" accept=".json,application/json" hidden>
+<p id="share-status" class="hint" role="status"></p>
+<div id="import-preview" hidden><p id="import-summary"></p><div class="buttons"><button id="apply-plan" type="button" disabled>应用到当前部署</button><button id="cancel-plan" type="button">取消导入</button></div></div>
+</section>
+<section class="panel results" aria-labelledby="result-title"><div class="section-title"><h2 id="result-title">叠层结果</h2><span class="tag">分盟约 · 分口径</span></div><div id="results" aria-live="polite"><p class="dim">部署后点击计算。支持先测试少量干员，也可以摆满八人后验算。</p></div></section>
+<footer>非官方课程 Demo。游戏图像 © 鹰角网络。<br><a id="lab-link" href="../lab/index.html">原生数据加载演示</a><span class="dim">（需通过 HTTP 打开）</span><br><a href="https://prts.wiki/w/卫戍协议·规程/更新记录">数值更新</a> · <a href="https://prts.wiki/w/卫戍协议·规程/PRTS盟约记录/干员数据库">干员规则</a> · <a href="https://takina.moe/blog/stronghold-protocol/leithanien">场地裁切参考</a> · <a href="https://github.com/Kengxxiao/ArknightsGameData">地形与范围数据</a></footer>
+</main>
+<script src="data.js"></script>
+<script src="model.js"></script>
+<script src="presentation.js"></script>
+<script src="plan-share.js"></script>
+<script src="app.js"></script>
+</body></html>

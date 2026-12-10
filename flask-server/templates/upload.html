@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>上传方案文件</h1><p class="dim">02 / 02　{{ draft.name }} · {{ draft.mapName }}</p>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+<form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ draft.id }}">
+<label>阵型 JSON（必填，64 KiB） <input name="plan" type="file" accept=".json,application/json" required></label>
+<label>地图截图（可选，4 MiB） <input name="image" type="file" accept=".png,.jpg,.jpeg,.webp"></label>
+<label>分析 PDF（可选，8 MiB） <input name="report" type="file" accept=".pdf,application/pdf"></label>
+<button type="submit">上传并发布到本地资料库</button></form>
+{% endblock %}

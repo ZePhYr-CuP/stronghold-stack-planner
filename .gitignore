@@ -1,0 +1,8 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+shared-materials/.drafts/
+shared-materials/.staging/
+shared-materials/records/*
+!shared-materials/records/.gitkeep

@@ -1,0 +1,56 @@
+{
+  "format": "tactical-lab-plan",
+  "version": 1,
+  "name": "围墙折线 演示方案",
+  "map": "m02-field1",
+  "plan": {
+    "key": {
+      "x": 2,
+      "y": 1,
+      "dir": 0,
+      "tier": 1
+    },
+    "earth": {
+      "x": 3,
+      "y": 1,
+      "dir": 0,
+      "tier": 0
+    },
+    "eyja": {
+      "x": 4,
+      "y": 1,
+      "dir": 2,
+      "tier": 0
+    },
+    "fold": {
+      "x": 5,
+      "y": 1,
+      "dir": 2,
+      "tier": 0
+    },
+    "archet": {
+      "x": 1,
+      "y": 0,
+      "dir": 0,
+      "tier": 0
+    },
+    "pianst": {
+      "x": 2,
+      "y": 0,
+      "dir": 1,
+      "tier": 0
+    },
+    "lap": {
+      "x": 1,
+      "y": 3,
+      "dir": 0,
+      "tier": 0
+    },
+    "ho": {
+      "x": 3,
+      "y": 0,
+      "dir": 1,
+      "tier": 0
+    }
+  }
+}
